@@ -1,88 +1,91 @@
-# <img src="assets/smile.svg" width="32" alt=""> X 单 GIF 助手
+# <img src="assets/smile.svg" width="32" alt=""> X GIF Saver
 
-在 X（Twitter）上右键一张动图，单独保存为表情包、高清 GIF 或原画 MP4。即使一条帖子里有多张动图，也只处理你选中的那一张。
+**English** · [简体中文](README.zh-CN.md)
 
-适用于桌面版 Chrome 116 及以上版本。扩展使用 Manifest V3，转码在浏览器内完成，无需安装本地程序或配置服务器。
+Right-click a GIF on X (Twitter) and save it as a **looping GIF** or an **MP4**. If a post has several GIFs, you can download just the one you want.
+
+X GIF Saver runs in **Chrome 116+ on desktop**. It uses Manifest V3 and converts videos in your browser. You don’t need a separate app or a conversion server.
 
 <p align="center">
-  <img src="docs/menu.webp" alt="右键菜单示例，保留复制 GIF 地址并提供三种保存格式" width="52%">
-  <img src="docs/settings.webp" alt="扩展设置中可选择下载位置、切换语言和开启短视频" width="43%">
+  <img src="docs/menu-en.webp" alt="The three save options below X’s Copy GIF address menu" width="52%">
+  <img src="docs/settings-en.webp" alt="Extension settings for the save folder, language, and video support" width="43%">
 </p>
 
-## 安装
+## Install
 
-1. 在本仓库点 **Code → Download ZIP** 并解压，或使用 Git 克隆仓库。
-2. 打开 `chrome://extensions/`，开启右上角的**开发者模式**。
-3. 点击**加载已解压的扩展程序**，选择直接包含 [manifest.json](manifest.json) 的文件夹。
-4. 刷新已打开的 X 标签页。建议把扩展固定到 Chrome 工具栏，方便更改下载位置。
+1. Select **Code → Download ZIP** on GitHub and extract the archive, or clone this repository.
+2. Open `chrome://extensions/` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder that contains [manifest.json](manifest.json).
+4. Refresh any open X tabs. Pin the extension to the toolbar for quick access to settings.
 
-更新时保留原安装目录，替换文件后在扩展管理页点击**重新加载**，再刷新 X。
+To update, replace the files in the same folder, click **Reload** on the extensions page, and refresh X.
 
-## 保存一张动图
+## Save a GIF
 
-在 `x.com` 或 `twitter.com` 上，将鼠标放到想保存的那张 GIF 上并右键。X 的「复制 GIF 地址」仍可使用，在旁边的扩展菜单里选择保存格式即可。
+On `x.com` or `twitter.com`, right-click the GIF you want. Choose a format from the extension menu next to X’s **Copy GIF address** option. Hold **Shift** while right-clicking to skip the extension menu.
 
-| 格式 | 输出 | 适合 |
+| Format | What you get | Best for |
 | --- | --- | --- |
-| 表情包 | 循环 GIF，最多 950 KB | 聊天分享、收藏表情 |
-| 高清动图 | 循环 GIF，最多 4.5 MB | 保留更多细节和动作 |
-| 原画 MP4 | 直接下载可用的 MP4，优先选择高码率版本 | 保留完整视频、后续剪辑 |
+| **Sticker GIF** | A looping GIF up to 950 KB | Chat and custom stickers |
+| **HD GIF** | A looping GIF up to 4.5 MB | More detail and smoother motion |
+| **Original MP4** | The full video without re-encoding, favoring higher bitrates when available | Archiving and editing |
 
-X 上的 GIF 通常以静音循环视频播放。选择 GIF 时，扩展会自动调整分辨率、帧率和颜色数量，输出无限循环的 GIF89a。若仍然超出上限，会提示失败。是否自动播放或允许收藏为表情，取决于接收端应用和设置。
+X typically plays GIFs as silent, looping videos. To create a GIF, the extension adjusts the resolution, frame rate, and color palette. It exports a GIF89a file that loops indefinitely. If it can’t meet the size limit, it shows an error. Autoplay and sticker support depend on the receiving app and its settings.
 
-- 按住 **Shift** 再右键，可临时跳过扩展菜单。
-- 要处理普通视频，请在扩展里开启**支持普通短视频**。新安装默认关闭。
-- 转 GIF 最多截取前 **12 秒**，源视频不得超过 **45 MB**。直接保存 MP4 不受这两项限制。
-- 同一页面里的任务依次处理。转换时请保留原标签页，等右下角出现保存结果再关闭。
+- To use the menu on regular videos, turn on **Enable on Videos** in the extension popup. It’s off by default.
+- GIF conversion uses the first **12 seconds** of a video and accepts source files up to **45 MB**. These limits don’t apply to MP4 downloads.
+- Each tab processes one job at a time. Keep the tab open until the status message in the bottom-right corner confirms the save.
 
-## 下载位置
+## Choose a save folder
 
-默认使用 Chrome 的下载目录。要保存到其他位置，点击扩展图标，在**下载位置**一栏点**选择文件夹**，再通过系统窗口选择并允许写入。也可以在**使用指南**里选择。两档 GIF 和 MP4 共用这个位置。
+By default, files go to Chrome’s downloads folder. To save all three formats elsewhere, click the extension icon, select **Choose folder** under **Save to**, and grant write access. You can also choose a folder in the **User Guide**.
 
-- **更改**可切换到另一个目录。取消选择会保留原设置。右侧的回转箭头可恢复浏览器默认下载目录。
-- **授权**表示 Chrome 记得目录，但需要你再次允许写入。点击授权即可继续使用原目录。下载时遇到此提示，及时确认即可继续本次保存。
-- 自选文件夹由扩展直接写入，文件可能不会出现在 Chrome 的下载记录中。重名文件会自动加上 ` (1)`、` (2)` 等序号。
-- 旧版设置的相对子文件夹会继续生效，直到在本机选择新位置或恢复默认。
+- Select **Change** to switch folders. Canceling keeps your previous choice. The reset arrow restores Chrome’s default location.
+- If you see **Allow**, Chrome remembers your folder and needs permission to write to it again. Approve the prompt to continue a pending save.
+- The extension writes directly to custom folders, so these files may not appear in Chrome’s download history. It adds a number to duplicate filenames, such as `clip (1).gif`.
+- If you set a relative subfolder in an earlier version, it stays in use until you choose a folder or reset the location on this device.
 
-## 常见问题
+## Troubleshooting
 
-**右键后没有菜单，或找不到视频地址？**
+**Why is the menu missing, or why can’t the extension find the video?**
 
-先确认扩展已启用并刷新页面。在引用帖、轮播卡片或灯箱里，可以先播放目标媒体，再右键。扩展需要找到对应的完整 MP4，无法确认目标时请重试。
+Check that the extension is enabled and refresh X. For a quote post, carousel, or expanded media viewer, play the GIF first, then right-click it again. The extension needs a direct link to a complete MP4 for the selected item.
 
-**目录明明选过，为什么还提示无法访问？**
+**What if Chrome can’t access a folder I already picked?**
 
-如果显示「授权」，先允许写入。若目录已经移动、删除，或浏览器拒绝访问，请点「更改」重新选择，也可以恢复默认目录。扩展不会在没有授权时悄悄把文件保存到别处。
+Click **Allow** if it appears. If the folder has moved, was deleted, or is blocked by the browser, choose another folder or reset the location. The extension won’t silently save your file elsewhere.
 
-**指南里的示例能下载吗？**
+**Can I download the sample images in the User Guide?**
 
-示例用于预览菜单和查看格式说明。实际下载请前往 X 页面操作。
+The samples let you preview the menu and compare formats. To download a GIF, open a post on X.
 
-## 权限与隐私
+## Permissions and privacy
 
-| 范围 | 用途 |
+| Access | Purpose |
 | --- | --- |
-| `x.com`、`twitter.com` | 在页面内解析帖子媒体信息、识别右键目标，并显示菜单和进度 |
-| `video.twimg.com` | 获取选中的视频 |
-| `downloads` | 使用 Chrome 默认下载目录并跟踪下载状态 |
-| `storage` | 保存语言和短视频偏好，以及临时下载状态 |
-| `offscreen` | 为 GIF 下载创建和释放临时 Blob 地址 |
+| `x.com`, `twitter.com` | Read media metadata, identify the item you right-click, and show the menu and progress |
+| `video.twimg.com` | Fetch the selected video |
+| `downloads` | Save files to Chrome’s downloads folder and track their status |
+| `storage` | Store preferences and temporary download state |
+| `offscreen` | Create and release temporary Blob URLs for GIF downloads |
 
-扩展在页面内存中暂存帖子 ID、作者名和媒体链接。视频从 X 的媒体服务器获取，解码与压缩在本机完成，不会将媒体上传到开发者服务器。自选文件夹的句柄保存在扩展本机的 IndexedDB 中，不随账号同步。语言和短视频偏好可通过 Chrome 同步。
+The extension temporarily caches post IDs, author names, and media URLs in page memory. It fetches video from X and converts it locally. It doesn’t upload media to the developer’s servers.
 
-## 开发
+The custom folder handle stays in the extension’s local IndexedDB on this device. Chrome can sync your language and video preferences across devices.
 
-源代码可直接加载，无需构建。界面支持简体中文、繁体中文、英语、日语、韩语和西班牙语。
+## Development
 
-| 文件 | 职责 |
+Load the source directly in Chrome. No build step is required. The interface supports English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish.
+
+| Files | Purpose |
 | --- | --- |
-| [inject.js](inject.js) · [content.js](content.js) | 匹配帖子媒体、定位播放器、处理右键操作和转码队列 |
-| [lib/encoder.js](lib/encoder.js) | 抽帧、调色板量化和体积控制 |
-| [background.js](background.js) · [offscreen.js](offscreen.js) | 获取视频、保存文件和管理临时资源 |
-| [lib/save-folder.js](lib/save-folder.js) | 目录选择、授权和本机存储 |
-| [popup.html](popup.html) · [guide.html](guide.html) | 扩展设置和交互指南 |
+| [inject.js](inject.js) · [content.js](content.js) | Match media to the player, handle right-clicks, and queue conversions |
+| [lib/encoder.js](lib/encoder.js) | Sample frames, quantize colors, and enforce GIF size limits |
+| [background.js](background.js) · [offscreen.js](offscreen.js) | Fetch videos, save files, and manage temporary resources |
+| [lib/save-folder.js](lib/save-folder.js) | Select folders, request access, and store the local directory handle |
+| [popup.html](popup.html) · [guide.html](guide.html) | Extension settings and interactive guide |
 
-在仓库根目录运行以下命令，可从当前提交打包扩展，排除文档、截图和 Git 元数据。
+Run this command from the repository root to package the current commit without documentation, screenshots, or Git metadata.
 
 ```sh
 git archive --format=zip --output=x-gif-wechat.zip HEAD -- \
@@ -91,4 +94,4 @@ git archive --format=zip --output=x-gif-wechat.zip HEAD -- \
   popup.html popup.css popup.js guide.html guide.css guide.js ui.css
 ```
 
-GIF 编码使用 [gifenc 1.0.3](https://github.com/mattdesl/gifenc)，许可证见 [第三方许可声明](THIRD_PARTY_LICENSES.txt)。
+GIF encoding uses [gifenc 1.0.3](https://github.com/mattdesl/gifenc). See [Third-party licenses](THIRD_PARTY_LICENSES.txt).
