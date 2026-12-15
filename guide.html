@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用指南 · X 单 GIF 助手</title>
+  <link rel="icon" href="assets/smile.svg">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="lib/i18n.js"></script>
+  <script defer src="lib/save-folder.js"></script>
+  <script defer src="lib/format-menu.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header class="topbar shell">
+    <div class="brand">
+      <img src="assets/smile.svg" alt="">
+      <span data-text="appName">X 单 GIF 助手</span>
+    </div>
+    <div class="actions">
+      <label class="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <select id="guideLangSelect" aria-label="语言"></select>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <a id="backToXBtn" href="https://x.com/" target="_blank" rel="noopener noreferrer">
+        <span data-text="guideBackToX">打开 X</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="sheet" role="group" aria-labelledby="guideSubtitle">
+      <button class="tile skate" type="button" data-label="demoSkate" aria-haspopup="menu">
+        <img alt="" draggable="false" src="assets/skate.avif">
+        <span class="gif-tag">GIF</span>
+      </button>
+      <button class="tile dog" type="button" data-label="demoDog" aria-haspopup="menu">
+        <img alt="" draggable="false" src="assets/dog.avif">
+        <span class="gif-tag">GIF</span>
+        <svg class="pointer" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M10 14 64 41 42 47 57 67 44 76 30 55 17 71Z" fill="#22232a" stroke="white" stroke-width="4"/>
+          <path d="m25 12 3-9m8 16 9-9m-2 18 11-2" stroke="#282831" stroke-width="4.5"/>
+        </svg>
+        <svg class="arrow" viewBox="0 0 64 84" aria-hidden="true">
+          <path d="M32 79Q71 49 17 8m2 18L15 7l20 2" stroke-width="3"/>
+        </svg>
+      </button>
+      <button class="tile cherries" type="button" data-label="demoCherries" aria-haspopup="menu">
+        <img alt="" draggable="false" src="assets/cherries.avif">
+        <span class="gif-tag">GIF</span>
+      </button>
+      <button class="tile star" type="button" data-label="demoStar" aria-haspopup="menu">
+        <img alt="" draggable="false" src="assets/star.avif">
+        <span class="gif-tag">GIF</span>
+      </button>
+      <div id="demoMenu" hidden></div>
+    </div>
+    <section class="guide" aria-labelledby="guideTitle">
+      <p class="eyebrow" data-text="popupTipGuide">使用指南</p>
+      <h1 id="guideTitle" data-text="guideTitle">右键，存这张。</h1>
+      <p id="guideSubtitle" data-text="guideSubtitle">在 X 上右键喜欢的动图，选一种格式保存。</p>
+      <div class="formats">
+        <details data-mode="sticker" open>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 13.8A10 10 0 1 0 14 21.8l7.7-8Z"/><path d="M14 21.8c-1-5.3 2.4-8.7 7.7-8M8.5 9v1.6M15 9v1.6M6.7 13.6a5.4 5.4 0 0 0 5.3 3.1"/></svg>
+            <span data-text="menuSticker">表情包</span>
+            <span class="limit" data-text="badgeSticker">≤ 950 KB</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p data-text="guideSpecStickerDesc">适合聊天和收藏</p>
+        </details>
+        <details data-mode="hd">
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.6" width="20" height="16.8" rx="3.2"/><circle cx="8" cy="9.3" r="1.8"/><path d="m21.5 15.5-4.2-4.1a2 2 0 0 0-2.9 0L6 20"/></svg>
+            <span data-text="menuHd">高清动图</span>
+            <span class="limit" data-text="badgeHd">≤ 4.5 MB</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p data-text="guideSpecHdDesc">保留更多细节，适合分享</p>
+        </details>
+        <details data-mode="mp4">
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13.5" height="14" rx="2.5"/><path d="M15.5 10.2 22 6.5v11l-6.5-3.7Z"/></svg>
+            <span data-text="menuMp4">原画 MP4</span>
+            <span class="limit" data-text="badgeMp4">不转码</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p data-text="guideSpecMp4Desc">直接下载视频，保留原始画质</p>
+        </details>
+      </div>
+      <div class="destination">
+        <label for="pickFolder" data-text="popupFolderLabel">下载位置</label>
+        <div class="folder-control">
+          <button id="pickFolder" type="button" disabled>
+            <span id="folderName" dir="auto"></span>
+            <span id="folderAction"></span>
+          </button>
+          <button id="grantFolder" type="button" hidden>授权</button>
+          <button id="resetFolder" type="button" hidden aria-label="恢复默认">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.1 7"/></svg>
+          </button>
+        </div>
+        <p id="folderStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <span class="shortcut"><kbd>Shift</kbd><span data-text="guideTipShift">+ 右键跳过扩展菜单</span></span>
+    <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14.5v2.2"/></svg><span data-text="guideLocal">本地转码</span></span>
+    <button type="button" id="privacyBtn" aria-haspopup="dialog">
+      <span data-text="guidePrivacyLink">隐私说明</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </button>
+  </footer>
+
+  <dialog id="privacy" aria-labelledby="privacyTitle">
+    <form method="dialog">
+      <button type="submit" data-label="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </form>
+    <h2 id="privacyTitle" data-text="guidePrivacyTitle"></h2>
+    <p data-text="guidePrivacyDesc"></p>
+    <h3 id="platforms" data-text="guidePlatformsTitle"></h3>
+    <p data-text="guidePlatformsList"></p>
+    <h3 data-text="guideTipsTitle"></h3>
+    <ul>
+      <li data-text="guideStep3Desc"></li>
+      <li data-text="guideTipSingle"></li>
+      <li data-text="guideTipTruncate"></li>
+    </ul>
+  </dialog>
+</body>
+</html>

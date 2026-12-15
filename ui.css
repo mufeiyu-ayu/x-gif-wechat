@@ -1,0 +1,128 @@
+/* The extension pages share their wordmark, controls and colour tokens. */
+:root {
+  color-scheme: light;
+  --ink: #23232a;
+  --muted: #62636b;
+  --paper: #fbfaf6;
+  --sun: #ffda4a;
+  --marker: #ffeb91;
+  --rule: #d9d8d3;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a, button, select { cursor: pointer; color: inherit; }
+button, input, select { font: inherit; }
+button, select { border: 0; padding: 0; background: transparent; }
+a { text-decoration: none; }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid #2e66cc;
+  outline-offset: 3px;
+}
+svg {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .48em;
+  font-weight: 760;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.brand img {
+  display: block;
+  width: 1.95em;
+  height: 1.95em;
+  transform: rotate(-9deg);
+  transition: transform 220ms var(--out);
+}
+.language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 530;
+}
+.language select {
+  appearance: none;
+  border-radius: 6px;
+  padding: 7px 21px 7px 1px;
+  text-align: right;
+  field-sizing: content;
+  max-width: 100%;
+}
+.language .chevron { position: absolute; right: 0; width: 16px; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover img { transform: rotate(8deg); }
+  .language select:hover { color: #77540b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .brand:hover img { transform: rotate(-9deg); }
+}
+
+/* The native directory picker is available from the toolbar and the guide. */
+.folder-control {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+#pickFolder, #resetFolder {
+  display: flex;
+  align-items: center;
+  height: 39px;
+  border: 1px solid #c8be9b;
+  background: #fff;
+  border-radius: 9px;
+}
+#pickFolder {
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  padding: 0 11px;
+  gap: 10px;
+}
+#folderName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  font-size: 13px;
+  color: #54535a;
+}
+#folderAction {
+  flex: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+#folderAction::after { content: "›"; margin-left: 6px; }
+#resetFolder { flex: 0 0 39px; justify-content: center; }
+#resetFolder[hidden] { display: none; }
+#pickFolder:hover, #resetFolder:hover { border-color: var(--ink); }
+.folder-control button:disabled { cursor: wait; opacity: .65; }
+#folderStatus { font-size: 12px; line-height: 1.45; color: #9a351b; }
+#grantFolder {
+  flex: none;
+  padding: 0 12px;
+  height: 39px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+#folderStatus[data-state="prompt"] { color: #5b4a1b; }

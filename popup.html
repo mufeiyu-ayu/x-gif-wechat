@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X 单 GIF 助手</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="lib/i18n.js"></script>
+  <script defer src="lib/save-folder.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img alt="" src="assets/smile.svg">
+      <span id="appNameText">X 单 GIF 助手</span>
+    </div>
+    <button type="button" id="guideBtn"><span>使用指南</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  </header>
+  <main>
+    <div class="folder-star" aria-hidden="true">
+      <img src="assets/star.avif" alt="">
+    </div>
+    <label class="folder-tab" for="pickFolder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h6l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>
+      <span id="folderLabel">下载位置</span>
+    </label>
+    <div class="settings">
+      <div class="folder-control">
+        <button id="pickFolder" type="button" disabled>
+          <span id="folderName" dir="auto"></span>
+          <span id="folderAction"></span>
+        </button>
+        <button id="grantFolder" type="button" hidden>授权</button>
+        <button id="resetFolder" type="button" hidden aria-label="恢复默认">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.1 7"/></svg>
+        </button>
+      </div>
+      <p id="folderStatus" role="status" aria-live="polite"></p>
+      <div class="row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <label id="langLabel" for="langSelect">界面语言</label>
+        <div class="language">
+          <select id="langSelect" aria-labelledby="langLabel"></select>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+      <label class="row video" for="enableOnVideosToggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13.5" height="14" rx="2.5"/><path d="M15.5 10.2 22 6.5v11l-6.5-3.7Z"/></svg>
+        <span>
+          <span id="videoLabel">支持普通短视频</span>
+          <small id="videoHint">转 GIF 时最多截取前 12 秒</small>
+        </span>
+        <span class="switch">
+          <input id="enableOnVideosToggle" type="checkbox" role="switch"
+                 aria-labelledby="videoLabel" aria-describedby="videoHint">
+          <span class="slider">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 7v3m7-3v3M5.5 13a7 7 0 0 0 13 0"/>
+            </svg>
+          </span>
+        </span>
+      </label>
+    </div>
+  </main>
+</body>
+</html>
